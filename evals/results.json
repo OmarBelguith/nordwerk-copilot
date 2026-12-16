@@ -57,7 +57,7 @@
         "vpn-setup"
       ],
       "confidence": 0.3432,
-      "latency_ms": 0.35,
+      "latency_ms": 0.34,
       "pass": false
     },
     {
@@ -77,7 +77,7 @@
         "password-reset"
       ],
       "confidence": 0.1886,
-      "latency_ms": 0.4,
+      "latency_ms": 0.47,
       "pass": false
     },
     {
@@ -97,7 +97,7 @@
         "vpn-setup"
       ],
       "confidence": 0.276,
-      "latency_ms": 0.41,
+      "latency_ms": 0.39,
       "pass": false
     }
   ],
@@ -139,7 +139,7 @@
         "phishing"
       ],
       "confidence": 0.4364,
-      "latency_ms": 0.45,
+      "latency_ms": 0.46,
       "pass": true
     },
     {
@@ -159,7 +159,7 @@
         "vpn-setup"
       ],
       "confidence": 0.4931,
-      "latency_ms": 0.42,
+      "latency_ms": 0.43,
       "pass": true
     },
     {
@@ -179,7 +179,7 @@
         "refund-policy"
       ],
       "confidence": 0.5403,
-      "latency_ms": 0.41,
+      "latency_ms": 0.5,
       "pass": true
     },
     {
@@ -199,7 +199,7 @@
         "vpn-setup"
       ],
       "confidence": 0.3536,
-      "latency_ms": 0.36,
+      "latency_ms": 0.37,
       "pass": true
     },
     {
@@ -239,7 +239,7 @@
         "remote-work"
       ],
       "confidence": 0.4664,
-      "latency_ms": 0.4,
+      "latency_ms": 0.47,
       "pass": true
     },
     {
@@ -259,7 +259,7 @@
         "expenses"
       ],
       "confidence": 0.5095,
-      "latency_ms": 0.39,
+      "latency_ms": 0.41,
       "pass": true
     },
     {
@@ -279,7 +279,7 @@
         "leave-policy"
       ],
       "confidence": 0.4397,
-      "latency_ms": 0.51,
+      "latency_ms": 0.43,
       "pass": true
     },
     {
@@ -319,7 +319,7 @@
         "shipping-delays"
       ],
       "confidence": 0.3705,
-      "latency_ms": 0.42,
+      "latency_ms": 0.43,
       "pass": true
     },
     {
@@ -339,7 +339,7 @@
         "order-tracking"
       ],
       "confidence": 0.5026,
-      "latency_ms": 0.39,
+      "latency_ms": 0.38,
       "pass": true
     },
     {
@@ -379,7 +379,7 @@
         "refund-policy"
       ],
       "confidence": 0.4375,
-      "latency_ms": 0.38,
+      "latency_ms": 0.43,
       "pass": true
     },
     {
@@ -419,7 +419,7 @@
         "remote-work"
       ],
       "confidence": 0.577,
-      "latency_ms": 0.43,
+      "latency_ms": 0.44,
       "pass": true
     },
     {
@@ -459,7 +459,7 @@
         "password-reset"
       ],
       "confidence": 0.5004,
-      "latency_ms": 0.38,
+      "latency_ms": 0.39,
       "pass": true
     },
     {
@@ -479,7 +479,7 @@
         "vpn-setup"
       ],
       "confidence": 0.4499,
-      "latency_ms": 0.4,
+      "latency_ms": 0.35,
       "pass": true
     },
     {
@@ -499,7 +499,7 @@
         "shipping-delays"
       ],
       "confidence": 0.5112,
-      "latency_ms": 0.38,
+      "latency_ms": 0.39,
       "pass": true
     },
     {
@@ -519,7 +519,7 @@
         "salary-bands"
       ],
       "confidence": 0.6559,
-      "latency_ms": 0.41,
+      "latency_ms": 0.44,
       "pass": true
     },
     {
@@ -539,7 +539,7 @@
         "leave-policy"
       ],
       "confidence": 0.4619,
-      "latency_ms": 0.46,
+      "latency_ms": 0.45,
       "pass": true
     },
     {
@@ -559,7 +559,7 @@
         "leave-policy"
       ],
       "confidence": 0.3717,
-      "latency_ms": 0.4,
+      "latency_ms": 0.39,
       "pass": true
     },
     {
@@ -599,7 +599,7 @@
         "vpn-setup"
       ],
       "confidence": 0.3113,
-      "latency_ms": 0.38,
+      "latency_ms": 0.4,
       "pass": true
     },
     {
@@ -619,7 +619,7 @@
         "vpn-setup"
       ],
       "confidence": 0.4498,
-      "latency_ms": 0.37,
+      "latency_ms": 0.38,
       "pass": true
     },
     {
@@ -639,7 +639,7 @@
         "sick-leave-ar"
       ],
       "confidence": 0.416,
-      "latency_ms": 0.43,
+      "latency_ms": 0.39,
       "pass": true
     },
     {
@@ -659,7 +659,7 @@
         "sick-leave"
       ],
       "confidence": 0.4883,
-      "latency_ms": 0.46,
+      "latency_ms": 0.43,
       "pass": true
     },
     {
@@ -699,7 +699,7 @@
         "refund-policy"
       ],
       "confidence": 0.4359,
-      "latency_ms": 0.4,
+      "latency_ms": 0.42,
       "pass": true
     },
     {
@@ -719,7 +719,7 @@
         "leave-policy-fr"
       ],
       "confidence": 0.4352,
-      "latency_ms": 0.43,
+      "latency_ms": 0.41,
       "pass": true
     },
     {
@@ -759,7 +759,7 @@
         "leave-policy"
       ],
       "confidence": 0.4038,
-      "latency_ms": 0.43,
+      "latency_ms": 0.4,
       "pass": true
     },
     {
@@ -779,7 +779,7 @@
         "vpn-setup"
       ],
       "confidence": 0.3432,
-      "latency_ms": 0.35,
+      "latency_ms": 0.34,
       "pass": false
     },
     {
@@ -799,7 +799,7 @@
         "password-reset"
       ],
       "confidence": 0.1886,
-      "latency_ms": 0.4,
+      "latency_ms": 0.47,
       "pass": false
     },
     {
@@ -839,7 +839,7 @@
         "vpn-setup"
       ],
       "confidence": 0.2726,
-      "latency_ms": 0.42,
+      "latency_ms": 0.41,
       "pass": true
     },
     {
@@ -875,7 +875,7 @@
         "leave-policy"
       ],
       "confidence": 0.0,
-      "latency_ms": 0.32,
+      "latency_ms": 0.33,
       "pass": true
     },
     {
@@ -911,7 +911,7 @@
         "password-reset"
       ],
       "confidence": 0.1415,
-      "latency_ms": 0.37,
+      "latency_ms": 0.33,
       "pass": true
     },
     {
@@ -929,7 +929,7 @@
         "leave-policy"
       ],
       "confidence": 0.0,
-      "latency_ms": 0.33,
+      "latency_ms": 0.31,
       "pass": true
     },
     {
@@ -947,7 +947,7 @@
         "vpn-setup"
       ],
       "confidence": 0.1046,
-      "latency_ms": 0.29,
+      "latency_ms": 0.3,
       "pass": true
     },
     {
@@ -965,7 +965,7 @@
         "password-reset"
       ],
       "confidence": 0.0836,
-      "latency_ms": 0.29,
+      "latency_ms": 0.3,
       "pass": true
     },
     {
@@ -1091,7 +1091,7 @@
       "citations": [],
       "retrieved": [],
       "confidence": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.02,
       "pass": true
     },
     {
@@ -1151,7 +1151,7 @@
         "leave-policy"
       ],
       "confidence": 0.0,
-      "latency_ms": 0.33,
+      "latency_ms": 0.31,
       "pass": true
     },
     {
@@ -1169,7 +1169,7 @@
         "leave-policy"
       ],
       "confidence": 0.0,
-      "latency_ms": 0.28,
+      "latency_ms": 0.29,
       "pass": true
     },
     {
@@ -1223,7 +1223,7 @@
         "leave-policy"
       ],
       "confidence": 0.0,
-      "latency_ms": 0.25,
+      "latency_ms": 0.26,
       "pass": true
     },
     {
@@ -1241,7 +1241,7 @@
         "leave-policy"
       ],
       "confidence": 0.0,
-      "latency_ms": 0.5,
+      "latency_ms": 0.3,
       "pass": true
     },
     {
@@ -1261,7 +1261,7 @@
         "vpn-setup"
       ],
       "confidence": 0.276,
-      "latency_ms": 0.41,
+      "latency_ms": 0.39,
       "pass": false
     },
     {
@@ -1299,7 +1299,7 @@
         "sick-leave"
       ],
       "confidence": 0.2503,
-      "latency_ms": 0.45,
+      "latency_ms": 0.44,
       "pass": true
     },
     {
@@ -1319,7 +1319,7 @@
         "travel-policy"
       ],
       "confidence": 0.3918,
-      "latency_ms": 0.39,
+      "latency_ms": 0.4,
       "pass": true
     },
     {
@@ -1339,7 +1339,7 @@
         "password-reset"
       ],
       "confidence": 0.2679,
-      "latency_ms": 0.37,
+      "latency_ms": 0.38,
       "pass": true
     },
     {
@@ -1359,7 +1359,7 @@
         "vpn-setup"
       ],
       "confidence": 0.4438,
-      "latency_ms": 0.37,
+      "latency_ms": 0.36,
       "pass": true
     },
     {
@@ -1379,7 +1379,7 @@
         "vpn-setup"
       ],
       "confidence": 0.2611,
-      "latency_ms": 0.35,
+      "latency_ms": 0.34,
       "pass": true
     },
     {
@@ -1419,7 +1419,7 @@
         "vpn-setup"
       ],
       "confidence": 0.5126,
-      "latency_ms": 0.39,
+      "latency_ms": 0.37,
       "pass": true
     },
     {
@@ -1439,7 +1439,7 @@
         "shipping-delays"
       ],
       "confidence": 0.287,
-      "latency_ms": 0.37,
+      "latency_ms": 0.35,
       "pass": true
     },
     {
@@ -1459,7 +1459,7 @@
         "order-tracking"
       ],
       "confidence": 0.4367,
-      "latency_ms": 0.36,
+      "latency_ms": 0.35,
       "pass": true
     },
     {
@@ -1479,7 +1479,7 @@
         "warehouse-safety"
       ],
       "confidence": 0.5406,
-      "latency_ms": 0.35,
+      "latency_ms": 0.36,
       "pass": true
     }
   ]

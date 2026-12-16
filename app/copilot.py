@@ -38,8 +38,11 @@ def _best_sentence(doc, query):
     return max(sentences, key=lambda s: len(qt & set(tokens(s))))
 
 class Copilot:
-    def __init__(self):
-        self.index = TfidfIndex()
+    def __init__(self, index=None, threshold=CONFIDENCE_THRESHOLD):
+        # index: any object with search(query, role, k) -> [(doc, score)]
+        # and an idf dict. Default keeps build-log-1 behaviour exactly.
+        self.index = index or TfidfIndex()
+        self.threshold = threshold
 
     def ask(self, query: str, role: str = "employee") -> dict:
         t0 = time.perf_counter()
@@ -78,7 +81,7 @@ class Copilot:
             w = {t: self.index.idf.get(t, 2.0) for t in qt}
             coverage = sum(v for t, v in w.items() if matched(t)) / max(sum(w.values()), 0.01)
             result["coverage"] = round(coverage, 3)
-            if top_score < CONFIDENCE_THRESHOLD:
+            if top_score < self.threshold:
                 result.update(answer="I don't have a reliable answer for that. Escalating to a human with your question attached.",
                               escalated=True, action="escalate_to_human")
             else:

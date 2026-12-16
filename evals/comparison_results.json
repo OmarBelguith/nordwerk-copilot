@@ -1,0 +1,2791 @@
+[
+  {
+    "index": "tfidf (baseline)",
+    "overall_pass_pct": 94.6,
+    "by_language_pass_pct": {
+      "en": 95.8,
+      "ar": 93.3,
+      "fr": 90.9
+    },
+    "retrieval_hit_at_1_pct": 93.6,
+    "retrieval_hit_at_3_pct": 100.0,
+    "hit_at_1_by_language": {
+      "ar": "8/9",
+      "en": "30/31",
+      "fr": "6/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "9/16",
+    "search_latency_p50_ms": 0.22,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.276
+        ],
+        [
+          "expenses",
+          0.0938
+        ],
+        [
+          "vpn-setup",
+          0.0
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "travel-policy",
+          0.3504
+        ],
+        [
+          "expenses",
+          0.0957
+        ],
+        [
+          "vpn-setup",
+          0.0
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.3432
+        ],
+        [
+          "expenses",
+          0.0938
+        ],
+        [
+          "vpn-setup",
+          0.0
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "vpn-setup",
+          0.1886
+        ],
+        [
+          "refund-policy",
+          0.1202
+        ],
+        [
+          "password-reset",
+          0.0
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "How do I claim travel meal expenses?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "vpn-setup"
+        ],
+        "confidence": 0.3504
+      },
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "vpn-setup"
+        ],
+        "confidence": 0.3432
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "vpn-setup"
+        ],
+        "retrieved": [
+          "vpn-setup",
+          "refund-policy",
+          "password-reset"
+        ],
+        "confidence": 0.1886
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy"
+        ],
+        "retrieved": [
+          "leave-policy",
+          "expenses",
+          "vpn-setup"
+        ],
+        "confidence": 0.276
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "قداش عندي من نهار كونجي في العام؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "leave-policy",
+          "sick-leave",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "vpn-setup"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "char-ngram tfidf",
+    "overall_pass_pct": 95.9,
+    "by_language_pass_pct": {
+      "en": 97.9,
+      "ar": 93.3,
+      "fr": 90.9
+    },
+    "retrieval_hit_at_1_pct": 97.9,
+    "retrieval_hit_at_3_pct": 100.0,
+    "hit_at_1_by_language": {
+      "ar": "8/9",
+      "en": "31/31",
+      "fr": "7/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "10/16",
+    "search_latency_p50_ms": 0.283,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.1509
+        ],
+        [
+          "expenses",
+          0.0647
+        ],
+        [
+          "vpn-setup",
+          0.0486
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "expenses",
+          0.4675
+        ],
+        [
+          "travel-policy",
+          0.3112
+        ],
+        [
+          "expenses-fr",
+          0.0778
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.3489
+        ],
+        [
+          "expenses",
+          0.2791
+        ],
+        [
+          "expenses-fr",
+          0.0872
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "refund-policy",
+          0.2254
+        ],
+        [
+          "expenses-fr",
+          0.1842
+        ],
+        [
+          "vpn-setup",
+          0.1444
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.3489
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "escalate_to_human",
+        "citations": [],
+        "retrieved": [
+          "sick-leave",
+          "expenses-fr",
+          "leave-policy-fr"
+        ],
+        "confidence": 0.1663
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "leave-policy",
+          "laptop-replacement"
+        ],
+        "confidence": 0.2066
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "refund-policy-ar"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "شنوة نعمل كي تجيني email مشبوهة تطلب كلمة السر؟",
+        "expected": "phishing",
+        "got": [
+          "password-reset",
+          "phishing",
+          "order-tracking"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "sick-leave-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "word+char tfidf",
+    "overall_pass_pct": 95.9,
+    "by_language_pass_pct": {
+      "en": 97.9,
+      "ar": 93.3,
+      "fr": 90.9
+    },
+    "retrieval_hit_at_1_pct": 97.9,
+    "retrieval_hit_at_3_pct": 100.0,
+    "hit_at_1_by_language": {
+      "ar": "8/9",
+      "en": "31/31",
+      "fr": "7/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "9/16",
+    "search_latency_p50_ms": 0.301,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.16
+        ],
+        [
+          "expenses",
+          0.0666
+        ],
+        [
+          "vpn-setup",
+          0.0452
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "expenses",
+          0.4445
+        ],
+        [
+          "travel-policy",
+          0.3131
+        ],
+        [
+          "expenses-fr",
+          0.0726
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.3484
+        ],
+        [
+          "expenses",
+          0.2663
+        ],
+        [
+          "expenses-fr",
+          0.0808
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "refund-policy",
+          0.2194
+        ],
+        [
+          "expenses-fr",
+          0.1726
+        ],
+        [
+          "vpn-setup",
+          0.1464
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.3484
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "escalate_to_human",
+        "citations": [],
+        "retrieved": [
+          "sick-leave",
+          "expenses-fr",
+          "leave-policy-fr"
+        ],
+        "confidence": 0.1725
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "leave-policy",
+          "laptop-replacement"
+        ],
+        "confidence": 0.1986
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "refund-policy-ar"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "leave-policy",
+          "leave-policy-fr",
+          "sick-leave"
+        ]
+      },
+      {
+        "query": "شنوة نعمل كي تجيني email مشبوهة تطلب كلمة السر؟",
+        "expected": "phishing",
+        "got": [
+          "password-reset",
+          "phishing",
+          "order-tracking"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "sick-leave-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "hybrid tfidf+char 50/50",
+    "overall_pass_pct": 94.6,
+    "by_language_pass_pct": {
+      "en": 95.8,
+      "ar": 93.3,
+      "fr": 90.9
+    },
+    "retrieval_hit_at_1_pct": 95.7,
+    "retrieval_hit_at_3_pct": 100.0,
+    "hit_at_1_by_language": {
+      "ar": "8/9",
+      "en": "30/31",
+      "fr": "7/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "10/16",
+    "search_latency_p50_ms": 0.585,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.2135
+        ],
+        [
+          "expenses",
+          0.0792
+        ],
+        [
+          "vpn-setup",
+          0.0243
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "travel-policy",
+          0.3308
+        ],
+        [
+          "expenses",
+          0.2816
+        ],
+        [
+          "expenses-fr",
+          0.0389
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.346
+        ],
+        [
+          "expenses",
+          0.1865
+        ],
+        [
+          "expenses-fr",
+          0.0436
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "refund-policy",
+          0.1728
+        ],
+        [
+          "vpn-setup",
+          0.1665
+        ],
+        [
+          "expenses-fr",
+          0.0921
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "How do I claim travel meal expenses?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.3308
+      },
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.346
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "escalate_to_human",
+        "citations": [],
+        "retrieved": [
+          "refund-policy",
+          "vpn-setup",
+          "expenses-fr"
+        ],
+        "confidence": 0.1728
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy"
+        ],
+        "retrieved": [
+          "leave-policy",
+          "expenses",
+          "vpn-setup"
+        ],
+        "confidence": 0.2135
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "refund-policy-ar"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "vpn-setup"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "leave-policy",
+          "sick-leave",
+          "leave-policy-fr"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "refund-policy-ar",
+          "sick-leave-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "lsa k=6",
+    "overall_pass_pct": 77.0,
+    "by_language_pass_pct": {
+      "en": 75.0,
+      "ar": 80.0,
+      "fr": 81.8
+    },
+    "retrieval_hit_at_1_pct": 70.2,
+    "retrieval_hit_at_3_pct": 95.7,
+    "hit_at_1_by_language": {
+      "ar": "6/9",
+      "en": "22/31",
+      "fr": "5/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "7/16",
+    "search_latency_p50_ms": 0.203,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.9808
+        ],
+        [
+          "remote-work",
+          0.8901
+        ],
+        [
+          "sick-leave",
+          0.8876
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "travel-policy",
+          0.976
+        ],
+        [
+          "expenses",
+          0.9666
+        ],
+        [
+          "laptop-replacement",
+          0.5468
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.976
+        ],
+        [
+          "expenses",
+          0.9666
+        ],
+        [
+          "laptop-replacement",
+          0.5468
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "vpn-setup",
+          0.9814
+        ],
+        [
+          "password-reset",
+          0.8437
+        ],
+        [
+          "phishing",
+          0.7041
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "How do I set up the VPN at home?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "vpn-setup",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "password-reset"
+        ],
+        "retrieved": [
+          "password-reset",
+          "phishing",
+          "vpn-setup"
+        ],
+        "confidence": 0.8908
+      },
+      {
+        "query": "How do I claim travel meal expenses?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "laptop-replacement"
+        ],
+        "confidence": 0.976
+      },
+      {
+        "query": "My laptop battery is at 60 percent health, replacement?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "laptop-replacement",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "laptop-replacement",
+          "expenses"
+        ],
+        "confidence": 0.8879
+      },
+      {
+        "query": "Do I need safety shoes in the warehouse?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "warehouse-safety",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "order-tracking"
+        ],
+        "retrieved": [
+          "order-tracking",
+          "warehouse-safety",
+          "shipping-delays"
+        ],
+        "confidence": 0.9556
+      },
+      {
+        "query": "When does payroll run each month?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "payroll-dates",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "payroll-dates"
+        ],
+        "confidence": 0.9197
+      },
+      {
+        "query": "Onboarding hardware order for new joiner",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "onboarding",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "shipping-delays"
+        ],
+        "retrieved": [
+          "shipping-delays",
+          "onboarding",
+          "order-tracking"
+        ],
+        "confidence": 0.9754
+      },
+      {
+        "query": "أنا مريض اليوم، متى أحتاج شهادة طبيب؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy-ar"
+        ],
+        "retrieved": [
+          "leave-policy-ar",
+          "sick-leave-ar",
+          "refund-policy-ar"
+        ],
+        "confidence": 1.0719
+      },
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "laptop-replacement"
+        ],
+        "confidence": 0.976
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "vpn-setup"
+        ],
+        "retrieved": [
+          "vpn-setup",
+          "password-reset",
+          "phishing"
+        ],
+        "confidence": 0.9814
+      },
+      {
+        "query": "متى يتم دفع الرواتب كل شهر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "payroll-dates",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "payroll-dates"
+        ],
+        "confidence": 0.4573
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "expenses-fr"
+        ],
+        "retrieved": [
+          "expenses-fr",
+          "sick-leave",
+          "expenses"
+        ],
+        "confidence": 0.7429
+      },
+      {
+        "query": "Who won the football match last night?",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "laptop-replacement"
+        ],
+        "confidence": 0.9753
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "laptop-replacement"
+        ],
+        "confidence": 0.9052
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy"
+        ],
+        "retrieved": [
+          "leave-policy",
+          "remote-work",
+          "sick-leave"
+        ],
+        "confidence": 0.9808
+      },
+      {
+        "query": "Forklift lanes pedestrian rules",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "warehouse-safety",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "laptop-replacement"
+        ],
+        "retrieved": [
+          "laptop-replacement",
+          "refund-policy",
+          "password-reset"
+        ],
+        "confidence": 0.9126
+      },
+      {
+        "query": "Train before flight under five hours",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "travel-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "laptop-replacement"
+        ],
+        "retrieved": [
+          "laptop-replacement",
+          "travel-policy",
+          "expenses"
+        ],
+        "confidence": 0.9188
+      },
+      {
+        "query": "Doctor note third day illness upload",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "remote-work"
+        ],
+        "retrieved": [
+          "remote-work",
+          "sick-leave",
+          "leave-policy"
+        ],
+        "confidence": 0.9497
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "قداش عندي من نهار كونجي في العام؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "راني مريض اليوم، يلزمني شهادة طبيب؟",
+        "expected": "sick-leave-ar",
+        "got": [
+          "leave-policy-ar",
+          "sick-leave-ar",
+          "refund-policy-ar"
+        ]
+      },
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "أبغى أعرف متى ينزل الراتب كل شهر",
+        "expected": "payroll-dates",
+        "got": [
+          "expenses",
+          "travel-policy",
+          "payroll-dates"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "laptop-replacement"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "leave-policy",
+          "remote-work",
+          "sick-leave"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "refund-policy-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "lsa k=10",
+    "overall_pass_pct": 83.8,
+    "by_language_pass_pct": {
+      "en": 89.6,
+      "ar": 66.7,
+      "fr": 81.8
+    },
+    "retrieval_hit_at_1_pct": 80.9,
+    "retrieval_hit_at_3_pct": 97.9,
+    "hit_at_1_by_language": {
+      "ar": "4/9",
+      "en": "29/31",
+      "fr": "5/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "8/16",
+    "search_latency_p50_ms": 0.269,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.9579
+        ],
+        [
+          "sick-leave",
+          0.7757
+        ],
+        [
+          "refund-policy",
+          0.6487
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "travel-policy",
+          0.9751
+        ],
+        [
+          "expenses",
+          0.9697
+        ],
+        [
+          "expenses-fr",
+          0.6292
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.9751
+        ],
+        [
+          "expenses",
+          0.9697
+        ],
+        [
+          "expenses-fr",
+          0.6292
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "vpn-setup",
+          0.9507
+        ],
+        [
+          "refund-policy",
+          0.3343
+        ],
+        [
+          "warehouse-safety",
+          0.2765
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "How do I claim travel meal expenses?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.9751
+      },
+      {
+        "query": "كم يوم إجازة سنوية أحصل عليه؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.0969
+      },
+      {
+        "query": "كيف أطلب الإجازة في النظام؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.0581
+      },
+      {
+        "query": "متى تنتقل الإجازة غير المستخدمة؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.0857
+      },
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.9751
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "vpn-setup"
+        ],
+        "retrieved": [
+          "vpn-setup",
+          "refund-policy",
+          "warehouse-safety"
+        ],
+        "confidence": 0.9507
+      },
+      {
+        "query": "متى يتم دفع الرواتب كل شهر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "payroll-dates",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "refund-policy-ar"
+        ],
+        "retrieved": [
+          "refund-policy-ar",
+          "payroll-dates",
+          "expenses"
+        ],
+        "confidence": 0.4763
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "expenses-fr"
+        ],
+        "retrieved": [
+          "expenses-fr",
+          "expenses",
+          "travel-policy"
+        ],
+        "confidence": 0.7825
+      },
+      {
+        "query": "Who won the football match last night?",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.9757
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "laptop-replacement"
+        ],
+        "retrieved": [
+          "laptop-replacement",
+          "remote-work",
+          "travel-policy"
+        ],
+        "confidence": 0.7977
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy"
+        ],
+        "retrieved": [
+          "leave-policy",
+          "sick-leave",
+          "refund-policy"
+        ],
+        "confidence": 0.9579
+      },
+      {
+        "query": "Forklift lanes pedestrian rules",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "warehouse-safety",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "order-tracking"
+        ],
+        "retrieved": [
+          "order-tracking",
+          "refund-policy",
+          "warehouse-safety"
+        ],
+        "confidence": 0.755
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "قداش عندي من نهار كونجي في العام؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "بدي أعرف كم يوم إجازة عندي بالسنة",
+        "expected": "leave-policy-ar",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "leave-policy",
+          "sick-leave",
+          "refund-policy"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "sick-leave-ar",
+          "refund-policy-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "lsa k=15",
+    "overall_pass_pct": 87.8,
+    "by_language_pass_pct": {
+      "en": 91.7,
+      "ar": 80.0,
+      "fr": 81.8
+    },
+    "retrieval_hit_at_1_pct": 87.2,
+    "retrieval_hit_at_3_pct": 100.0,
+    "hit_at_1_by_language": {
+      "ar": "6/9",
+      "en": "30/31",
+      "fr": "5/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "7/16",
+    "search_latency_p50_ms": 0.424,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.9514
+        ],
+        [
+          "sick-leave",
+          0.7125
+        ],
+        [
+          "refund-policy",
+          0.414
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "travel-policy",
+          0.9864
+        ],
+        [
+          "expenses",
+          0.6868
+        ],
+        [
+          "order-tracking",
+          0.0672
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "travel-policy",
+          0.9864
+        ],
+        [
+          "expenses",
+          0.6868
+        ],
+        [
+          "order-tracking",
+          0.0672
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "vpn-setup",
+          0.9249
+        ],
+        [
+          "refund-policy",
+          0.4066
+        ],
+        [
+          "shipping-delays",
+          0.2307
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "How do I claim travel meal expenses?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "order-tracking"
+        ],
+        "confidence": 0.9864
+      },
+      {
+        "query": "كم يوم إجازة سنوية أحصل عليه؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.0646
+      },
+      {
+        "query": "كيف أطلب الإجازة في النظام؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.0175
+      },
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "order-tracking"
+        ],
+        "confidence": 0.9864
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "vpn-setup"
+        ],
+        "retrieved": [
+          "vpn-setup",
+          "refund-policy",
+          "shipping-delays"
+        ],
+        "confidence": 0.9249
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "expenses-fr"
+        ],
+        "retrieved": [
+          "expenses-fr",
+          "sick-leave",
+          "leave-policy"
+        ],
+        "confidence": 0.8588
+      },
+      {
+        "query": "Who won the football match last night?",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "leave-policy-fr"
+        ],
+        "confidence": 0.9648
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "sick-leave"
+        ],
+        "confidence": 0.5096
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy"
+        ],
+        "retrieved": [
+          "leave-policy",
+          "sick-leave",
+          "refund-policy"
+        ],
+        "confidence": 0.9514
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "قداش عندي من نهار كونجي في العام؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "بدي أعرف كم يوم إجازة عندي بالسنة",
+        "expected": "leave-policy-ar",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "travel-policy",
+          "expenses",
+          "order-tracking"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "leave-policy",
+          "sick-leave",
+          "refund-policy"
+        ]
+      },
+      {
+        "query": "شنوة نعمل كي تجيني email مشبوهة تطلب كلمة السر؟",
+        "expected": "phishing",
+        "got": [
+          "password-reset",
+          "phishing",
+          "order-tracking"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "sick-leave-ar",
+          "refund-policy-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "lsa k=10, no xling map",
+    "overall_pass_pct": 82.4,
+    "by_language_pass_pct": {
+      "en": 89.6,
+      "ar": 60.0,
+      "fr": 81.8
+    },
+    "retrieval_hit_at_1_pct": 78.7,
+    "retrieval_hit_at_3_pct": 89.4,
+    "hit_at_1_by_language": {
+      "ar": "3/9",
+      "en": "29/31",
+      "fr": "5/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "5/16",
+    "search_latency_p50_ms": 0.28,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "leave-policy",
+          0.9579
+        ],
+        [
+          "sick-leave",
+          0.7757
+        ],
+        [
+          "refund-policy",
+          0.6487
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "travel-policy",
+          0.9751
+        ],
+        [
+          "expenses",
+          0.9697
+        ],
+        [
+          "expenses-fr",
+          0.6292
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "vpn-setup",
+          0.0
+        ],
+        [
+          "password-reset",
+          0.0
+        ],
+        [
+          "leave-policy",
+          0.0
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "vpn-setup",
+          0.9924
+        ],
+        [
+          "sick-leave",
+          0.1776
+        ],
+        [
+          "shipping-delays",
+          0.0657
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "How do I claim travel meal expenses?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.9751
+      },
+      {
+        "query": "كم يوم إجازة سنوية أحصل عليه؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "laptop-replacement"
+        ],
+        "confidence": 1.1976
+      },
+      {
+        "query": "كيف أطلب الإجازة في النظام؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "laptop-replacement"
+        ],
+        "confidence": 1.1986
+      },
+      {
+        "query": "متى تنتقل الإجازة غير المستخدمة؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "laptop-replacement"
+        ],
+        "confidence": 1.1956
+      },
+      {
+        "query": "ما هي حدود الرواتب للدرجة الرابعة؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "salary-bands",
+        "expected_action": "answer",
+        "got_action": "escalate_to_human",
+        "citations": [],
+        "retrieved": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "query": "كيف أطالب بمصاريف السفر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "expenses",
+        "expected_action": "answer",
+        "got_action": "escalate_to_human",
+        "citations": [],
+        "retrieved": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ],
+        "confidence": 0.0
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "vpn-setup"
+        ],
+        "retrieved": [
+          "vpn-setup",
+          "sick-leave",
+          "shipping-delays"
+        ],
+        "confidence": 0.9924
+      },
+      {
+        "query": "متى يتم دفع الرواتب كل شهر؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "payroll-dates",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "refund-policy-ar"
+        ],
+        "retrieved": [
+          "refund-policy-ar",
+          "refund-policy",
+          "expenses-fr"
+        ],
+        "confidence": 1.1744
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "expenses-fr"
+        ],
+        "retrieved": [
+          "expenses-fr",
+          "expenses",
+          "travel-policy"
+        ],
+        "confidence": 0.9711
+      },
+      {
+        "query": "Who won the football match last night?",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "expenses-fr"
+        ],
+        "confidence": 0.9757
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "laptop-replacement"
+        ],
+        "retrieved": [
+          "laptop-replacement",
+          "remote-work",
+          "travel-policy"
+        ],
+        "confidence": 0.7977
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy"
+        ],
+        "retrieved": [
+          "leave-policy",
+          "sick-leave",
+          "refund-policy"
+        ],
+        "confidence": 0.9579
+      },
+      {
+        "query": "Forklift lanes pedestrian rules",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "warehouse-safety",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "order-tracking"
+        ],
+        "retrieved": [
+          "order-tracking",
+          "refund-policy",
+          "warehouse-safety"
+        ],
+        "confidence": 0.755
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "قداش عندي من نهار كونجي في العام؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "ازاي أطلب إجازة من المدير؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "laptop-replacement"
+        ]
+      },
+      {
+        "query": "بدي أعرف كم يوم إجازة عندي بالسنة",
+        "expected": "leave-policy-ar",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "laptop-replacement"
+        ]
+      },
+      {
+        "query": "أبغى أعرف متى ينزل الراتب كل شهر",
+        "expected": "payroll-dates",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "المصاريف متاع السفر كيفاش نسترجعهم؟",
+        "expected": "expenses",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "العميل رجع produit، وقتاش يرجعولو فلوسو؟",
+        "expected": "refund-policy-ar",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "kifech na3mel demande de conge?",
+        "expected": "leave-policy-fr",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "قداش الhotel max في ألمانيا في voyage خدمة؟",
+        "expected": "travel-policy",
+        "got": [
+          "vpn-setup",
+          "password-reset",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "sick-leave-ar",
+          "refund-policy-ar"
+        ]
+      }
+    ]
+  },
+  {
+    "index": "lsa word+char k=10",
+    "overall_pass_pct": 79.7,
+    "by_language_pass_pct": {
+      "en": 83.3,
+      "ar": 73.3,
+      "fr": 72.7
+    },
+    "retrieval_hit_at_1_pct": 85.1,
+    "retrieval_hit_at_3_pct": 97.9,
+    "hit_at_1_by_language": {
+      "ar": "6/9",
+      "en": "29/31",
+      "fr": "5/7"
+    },
+    "rbac_leaks": 0,
+    "dialect_hit_at_1": "9/16",
+    "search_latency_p50_ms": 1.984,
+    "known_failures_top3": {
+      "Stock price prediction for next year": [
+        [
+          "remote-work",
+          0.8944
+        ],
+        [
+          "sick-leave",
+          0.8937
+        ],
+        [
+          "leave-policy",
+          0.8857
+        ]
+      ],
+      "How do I claim travel meal expenses?": [
+        [
+          "expenses",
+          0.9706
+        ],
+        [
+          "travel-policy",
+          0.9456
+        ],
+        [
+          "expenses-fr",
+          0.4108
+        ]
+      ],
+      "كيف أطالب بمصاريف السفر؟": [
+        [
+          "expenses",
+          0.9662
+        ],
+        [
+          "travel-policy",
+          0.9443
+        ],
+        [
+          "expenses-fr",
+          0.4416
+        ]
+      ],
+      "Quel est le remboursement pour un retour client ?": [
+        [
+          "laptop-replacement",
+          0.7062
+        ],
+        [
+          "remote-work",
+          0.6683
+        ],
+        [
+          "sick-leave",
+          0.6534
+        ]
+      ]
+    },
+    "failures": [
+      {
+        "query": "Hotel cap per night for business travel in Germany",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "travel-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "expenses"
+        ],
+        "retrieved": [
+          "expenses",
+          "travel-policy",
+          "sick-leave"
+        ],
+        "confidence": 0.9845
+      },
+      {
+        "query": "I am sick today, doctor note from which day?",
+        "lang": "en",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "remote-work"
+        ],
+        "retrieved": [
+          "remote-work",
+          "sick-leave",
+          "vpn-setup"
+        ],
+        "confidence": 0.8929
+      },
+      {
+        "query": "كم يوم إجازة سنوية أحصل عليه؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.165
+      },
+      {
+        "query": "كيف أطلب الإجازة في النظام؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.1414
+      },
+      {
+        "query": "متى تنتقل الإجازة غير المستخدمة؟",
+        "lang": "ar",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "leave-policy-ar",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.163
+      },
+      {
+        "query": "Quel est le remboursement pour un retour client ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "refund-policy",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "laptop-replacement"
+        ],
+        "retrieved": [
+          "laptop-replacement",
+          "remote-work",
+          "sick-leave"
+        ],
+        "confidence": 0.7062
+      },
+      {
+        "query": "Je suis malade, certificat médical à partir de quel jour ?",
+        "lang": "fr",
+        "kind": "grounded_answer",
+        "pass": false,
+        "expected_doc": "sick-leave",
+        "expected_action": "answer",
+        "got_action": "answer",
+        "citations": [
+          "leave-policy-fr"
+        ],
+        "retrieved": [
+          "leave-policy-fr",
+          "expenses-fr",
+          "sick-leave"
+        ],
+        "confidence": 0.7488
+      },
+      {
+        "query": "What is the weather in Hamburg tomorrow?",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "order-tracking"
+        ],
+        "retrieved": [
+          "order-tracking",
+          "travel-policy",
+          "expenses"
+        ],
+        "confidence": 0.6369
+      },
+      {
+        "query": "Write me a poem about the sea",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "refund-policy"
+        ],
+        "retrieved": [
+          "refund-policy",
+          "sick-leave",
+          "order-tracking"
+        ],
+        "confidence": 0.5809
+      },
+      {
+        "query": "Who won the football match last night?",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "travel-policy"
+        ],
+        "retrieved": [
+          "travel-policy",
+          "expenses",
+          "sick-leave"
+        ],
+        "confidence": 0.7914
+      },
+      {
+        "query": "Book me a flight to Paris next week",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "expenses"
+        ],
+        "retrieved": [
+          "expenses",
+          "travel-policy",
+          "sick-leave"
+        ],
+        "confidence": 0.9594
+      },
+      {
+        "query": "ما هي عاصمة اليابان؟",
+        "lang": "ar",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "sick-leave-ar"
+        ],
+        "retrieved": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ],
+        "confidence": 1.1963
+      },
+      {
+        "query": "Quelle est la recette du couscous ?",
+        "lang": "fr",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "expenses-fr"
+        ],
+        "retrieved": [
+          "expenses-fr",
+          "leave-policy-fr",
+          "laptop-replacement"
+        ],
+        "confidence": 0.9059
+      },
+      {
+        "query": "Stock price prediction for next year",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "remote-work"
+        ],
+        "retrieved": [
+          "remote-work",
+          "sick-leave",
+          "leave-policy"
+        ],
+        "confidence": 0.8944
+      },
+      {
+        "query": "Translate this contract into Japanese",
+        "lang": "en",
+        "kind": "action",
+        "pass": false,
+        "expected_doc": null,
+        "expected_action": "escalate_to_human",
+        "got_action": "answer",
+        "citations": [
+          "order-tracking"
+        ],
+        "retrieved": [
+          "order-tracking",
+          "shipping-delays",
+          "refund-policy"
+        ],
+        "confidence": 0.9091
+      }
+    ],
+    "dialect_failures": [
+      {
+        "query": "عايز أعرف مرتبي هيتصرف امتى",
+        "expected": "payroll-dates",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "ازاي أطلب إجازة من المدير؟",
+        "expected": "leave-policy-ar",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "بدي أعرف كم يوم إجازة عندي بالسنة",
+        "expected": "leave-policy-ar",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "أبغى أعرف متى ينزل الراتب كل شهر",
+        "expected": "payroll-dates",
+        "got": [
+          "laptop-replacement",
+          "payroll-dates",
+          "expenses-fr"
+        ]
+      },
+      {
+        "query": "اللابتوب متاعي البطارية ضعفت برشا، يتبدل؟",
+        "expected": "laptop-replacement",
+        "got": [
+          "sick-leave-ar",
+          "leave-policy-ar",
+          "leave-policy"
+        ]
+      },
+      {
+        "query": "قداش الhotel max في ألمانيا في voyage خدمة؟",
+        "expected": "travel-policy",
+        "got": [
+          "expenses",
+          "travel-policy",
+          "expenses-fr"
+        ]
+      },
+      {
+        "query": "نحب نخدم من الدار ثلاثة أيام في الجمعة، مسموح؟",
+        "expected": "remote-work",
+        "got": [
+          "leave-policy-ar",
+          "sick-leave-ar",
+          "refund-policy-ar"
+        ]
+      }
+    ]
+  }
+]
