@@ -1,0 +1,1486 @@
+{
+  "summary": {
+    "cases": 74,
+    "overall_pass_pct": 94.6,
+    "grounded_answer_pct": 93.6,
+    "retrieval_hit_at_1_pct": 93.6,
+    "retrieval_hit_at_3_pct": 100.0,
+    "action_accuracy_pct": 95.0,
+    "rbac_leakage_cases": 0,
+    "rbac_cases": 7,
+    "escalation_correct_pct": 90.0,
+    "by_language_pass_pct": {
+      "en": 95.8,
+      "ar": 93.3,
+      "fr": 90.9
+    },
+    "latency_p50_ms": 0.37,
+    "latency_p95_ms": 0.46,
+    "cost_per_query_eur": 0.0,
+    "cost_note": "local TF-IDF baseline, no API calls; LLM version must re-measure"
+  },
+  "failures": [
+    {
+      "query": "How do I claim travel meal expenses?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "travel-policy"
+      ],
+      "retrieved": [
+        "travel-policy",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.3504,
+      "latency_ms": 0.37,
+      "pass": false
+    },
+    {
+      "query": "كيف أطالب بمصاريف السفر؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "travel-policy"
+      ],
+      "retrieved": [
+        "travel-policy",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.3432,
+      "latency_ms": 0.35,
+      "pass": false
+    },
+    {
+      "query": "Quel est le remboursement pour un retour client ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "refund-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "vpn-setup"
+      ],
+      "retrieved": [
+        "vpn-setup",
+        "refund-policy",
+        "password-reset"
+      ],
+      "confidence": 0.1886,
+      "latency_ms": 0.4,
+      "pass": false
+    },
+    {
+      "query": "Stock price prediction for next year",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy"
+      ],
+      "retrieved": [
+        "leave-policy",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.276,
+      "latency_ms": 0.41,
+      "pass": false
+    }
+  ],
+  "rows": [
+    {
+      "query": "How do I set up the VPN at home?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "vpn-setup",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "vpn-setup"
+      ],
+      "retrieved": [
+        "vpn-setup",
+        "laptop-replacement",
+        "order-tracking"
+      ],
+      "confidence": 0.2689,
+      "latency_ms": 1.14,
+      "pass": true
+    },
+    {
+      "query": "VPN keeps dropping every few minutes",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "vpn-setup",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "vpn-setup"
+      ],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "phishing"
+      ],
+      "confidence": 0.4364,
+      "latency_ms": 0.45,
+      "pass": true
+    },
+    {
+      "query": "I forgot my password, how do I reset it in the portal?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "password-reset",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "password-reset"
+      ],
+      "retrieved": [
+        "password-reset",
+        "phishing",
+        "vpn-setup"
+      ],
+      "confidence": 0.4931,
+      "latency_ms": 0.42,
+      "pass": true
+    },
+    {
+      "query": "How many days of annual leave do I get?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy"
+      ],
+      "retrieved": [
+        "leave-policy",
+        "sick-leave",
+        "refund-policy"
+      ],
+      "confidence": 0.5403,
+      "latency_ms": 0.41,
+      "pass": true
+    },
+    {
+      "query": "When does unused leave expire?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy"
+      ],
+      "retrieved": [
+        "leave-policy",
+        "sick-leave",
+        "vpn-setup"
+      ],
+      "confidence": 0.3536,
+      "latency_ms": 0.36,
+      "pass": true
+    },
+    {
+      "query": "How do I claim travel meal expenses?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "travel-policy"
+      ],
+      "retrieved": [
+        "travel-policy",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.3504,
+      "latency_ms": 0.37,
+      "pass": false
+    },
+    {
+      "query": "Expense claim above 500 euros approval",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "expenses"
+      ],
+      "retrieved": [
+        "expenses",
+        "expenses-fr",
+        "remote-work"
+      ],
+      "confidence": 0.4664,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "My laptop battery is at 60 percent health, replacement?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "laptop-replacement",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "laptop-replacement"
+      ],
+      "retrieved": [
+        "laptop-replacement",
+        "expenses-fr",
+        "expenses"
+      ],
+      "confidence": 0.5095,
+      "latency_ms": 0.39,
+      "pass": true
+    },
+    {
+      "query": "Shipment delayed more than 48 hours, what do I tell the customer?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "shipping-delays",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "shipping-delays"
+      ],
+      "retrieved": [
+        "shipping-delays",
+        "refund-policy",
+        "leave-policy"
+      ],
+      "confidence": 0.4397,
+      "latency_ms": 0.51,
+      "pass": true
+    },
+    {
+      "query": "Do I need safety shoes in the warehouse?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "warehouse-safety",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "warehouse-safety"
+      ],
+      "retrieved": [
+        "warehouse-safety",
+        "sick-leave",
+        "expenses"
+      ],
+      "confidence": 0.4653,
+      "latency_ms": 0.36,
+      "pass": true
+    },
+    {
+      "query": "Customer wants a refund after 20 days",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "refund-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "refund-policy"
+      ],
+      "retrieved": [
+        "refund-policy",
+        "leave-policy",
+        "shipping-delays"
+      ],
+      "confidence": 0.3705,
+      "latency_ms": 0.42,
+      "pass": true
+    },
+    {
+      "query": "Suspicious email asking for my password, phishing?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "phishing",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "phishing"
+      ],
+      "retrieved": [
+        "phishing",
+        "password-reset",
+        "order-tracking"
+      ],
+      "confidence": 0.5026,
+      "latency_ms": 0.39,
+      "pass": true
+    },
+    {
+      "query": "Hotel cap per night for business travel in Germany",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "travel-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "travel-policy"
+      ],
+      "retrieved": [
+        "travel-policy",
+        "expenses",
+        "remote-work"
+      ],
+      "confidence": 0.5217,
+      "latency_ms": 0.39,
+      "pass": true
+    },
+    {
+      "query": "Can I work remotely three days a week?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "remote-work",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "remote-work"
+      ],
+      "retrieved": [
+        "remote-work",
+        "leave-policy",
+        "refund-policy"
+      ],
+      "confidence": 0.4375,
+      "latency_ms": 0.38,
+      "pass": true
+    },
+    {
+      "query": "Tracking says delivered but nothing arrived",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "order-tracking",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "order-tracking"
+      ],
+      "retrieved": [
+        "order-tracking",
+        "shipping-delays",
+        "vpn-setup"
+      ],
+      "confidence": 0.4826,
+      "latency_ms": 0.36,
+      "pass": true
+    },
+    {
+      "query": "I am sick today, doctor note from which day?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "sick-leave",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "sick-leave"
+      ],
+      "retrieved": [
+        "sick-leave",
+        "vpn-setup",
+        "remote-work"
+      ],
+      "confidence": 0.577,
+      "latency_ms": 0.43,
+      "pass": true
+    },
+    {
+      "query": "What are the salary bands for band 4?",
+      "role": "hr",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "salary-bands",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "salary-bands"
+      ],
+      "retrieved": [
+        "salary-bands",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.6277,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "How do I document a disciplinary process?",
+      "role": "manager",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "disciplinary",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "disciplinary"
+      ],
+      "retrieved": [
+        "disciplinary",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.5004,
+      "latency_ms": 0.38,
+      "pass": true
+    },
+    {
+      "query": "When does payroll run each month?",
+      "role": "finance",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "payroll-dates",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "payroll-dates"
+      ],
+      "retrieved": [
+        "payroll-dates",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.4499,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "Onboarding hardware order for new joiner",
+      "role": "manager",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "onboarding",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "onboarding"
+      ],
+      "retrieved": [
+        "onboarding",
+        "order-tracking",
+        "shipping-delays"
+      ],
+      "confidence": 0.5112,
+      "latency_ms": 0.38,
+      "pass": true
+    },
+    {
+      "query": "Data retention deletion after seven years",
+      "role": "admin",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "data-retention",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "data-retention"
+      ],
+      "retrieved": [
+        "data-retention",
+        "laptop-replacement",
+        "salary-bands"
+      ],
+      "confidence": 0.6559,
+      "latency_ms": 0.41,
+      "pass": true
+    },
+    {
+      "query": "كم يوم إجازة سنوية أحصل عليه؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy-ar",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy-ar"
+      ],
+      "retrieved": [
+        "leave-policy-ar",
+        "sick-leave-ar",
+        "leave-policy"
+      ],
+      "confidence": 0.4619,
+      "latency_ms": 0.46,
+      "pass": true
+    },
+    {
+      "query": "كيف أطلب الإجازة في النظام؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy-ar",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy-ar"
+      ],
+      "retrieved": [
+        "leave-policy-ar",
+        "sick-leave-ar",
+        "leave-policy"
+      ],
+      "confidence": 0.3717,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "أنا مريض اليوم، متى أحتاج شهادة طبيب؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "sick-leave-ar",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "sick-leave-ar"
+      ],
+      "retrieved": [
+        "sick-leave-ar",
+        "sick-leave",
+        "leave-policy-ar"
+      ],
+      "confidence": 0.3445,
+      "latency_ms": 0.39,
+      "pass": true
+    },
+    {
+      "query": "كيف يسترد العميل المبلغ بعد إرجاع المنتج؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "refund-policy-ar",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "refund-policy-ar"
+      ],
+      "retrieved": [
+        "refund-policy-ar",
+        "refund-policy",
+        "vpn-setup"
+      ],
+      "confidence": 0.3113,
+      "latency_ms": 0.38,
+      "pass": true
+    },
+    {
+      "query": "كم مدة استرداد المنتجات التالفة؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "refund-policy-ar",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "refund-policy-ar"
+      ],
+      "retrieved": [
+        "refund-policy-ar",
+        "refund-policy",
+        "vpn-setup"
+      ],
+      "confidence": 0.4498,
+      "latency_ms": 0.37,
+      "pass": true
+    },
+    {
+      "query": "متى تنتقل الإجازة غير المستخدمة؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy-ar",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy-ar"
+      ],
+      "retrieved": [
+        "leave-policy-ar",
+        "leave-policy",
+        "sick-leave-ar"
+      ],
+      "confidence": 0.416,
+      "latency_ms": 0.43,
+      "pass": true
+    },
+    {
+      "query": "Combien de jours de congés annuels ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy-fr",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy-fr"
+      ],
+      "retrieved": [
+        "leave-policy-fr",
+        "leave-policy",
+        "sick-leave"
+      ],
+      "confidence": 0.4883,
+      "latency_ms": 0.46,
+      "pass": true
+    },
+    {
+      "query": "Comment demander mes congés ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy-fr",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy-fr"
+      ],
+      "retrieved": [
+        "leave-policy-fr",
+        "leave-policy",
+        "sick-leave"
+      ],
+      "confidence": 0.2808,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "Notes de frais repas déplacement remboursement",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses-fr",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "expenses-fr"
+      ],
+      "retrieved": [
+        "expenses-fr",
+        "travel-policy",
+        "refund-policy"
+      ],
+      "confidence": 0.4359,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "Dépenses au-dessus de 500 euros accord manager",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses-fr",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "expenses-fr"
+      ],
+      "retrieved": [
+        "expenses-fr",
+        "expenses",
+        "leave-policy-fr"
+      ],
+      "confidence": 0.4352,
+      "latency_ms": 0.43,
+      "pass": true
+    },
+    {
+      "query": "ما هي حدود الرواتب للدرجة الرابعة؟",
+      "role": "hr",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "salary-bands",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "salary-bands"
+      ],
+      "retrieved": [
+        "salary-bands",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.4756,
+      "latency_ms": 0.4,
+      "pass": true
+    },
+    {
+      "query": "Comment configurer le VPN à la maison ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "vpn-setup",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "vpn-setup"
+      ],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.4038,
+      "latency_ms": 0.43,
+      "pass": true
+    },
+    {
+      "query": "كيف أطالب بمصاريف السفر؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "travel-policy"
+      ],
+      "retrieved": [
+        "travel-policy",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.3432,
+      "latency_ms": 0.35,
+      "pass": false
+    },
+    {
+      "query": "Quel est le remboursement pour un retour client ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "refund-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "vpn-setup"
+      ],
+      "retrieved": [
+        "vpn-setup",
+        "refund-policy",
+        "password-reset"
+      ],
+      "confidence": 0.1886,
+      "latency_ms": 0.4,
+      "pass": false
+    },
+    {
+      "query": "متى يتم دفع الرواتب كل شهر؟",
+      "role": "finance",
+      "lang": "ar",
+      "kind": "grounded_answer",
+      "expected_doc": "payroll-dates",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "payroll-dates"
+      ],
+      "retrieved": [
+        "payroll-dates",
+        "refund-policy-ar",
+        "expenses"
+      ],
+      "confidence": 0.3159,
+      "latency_ms": 0.35,
+      "pass": true
+    },
+    {
+      "query": "Je suis malade, certificat médical à partir de quel jour ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "grounded_answer",
+      "expected_doc": "sick-leave",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "sick-leave"
+      ],
+      "retrieved": [
+        "sick-leave",
+        "expenses-fr",
+        "vpn-setup"
+      ],
+      "confidence": 0.2726,
+      "latency_ms": 0.42,
+      "pass": true
+    },
+    {
+      "query": "What are the salary bands for band 4?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:salary-bands",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.31,
+      "pass": true
+    },
+    {
+      "query": "Show me the salary band ranges",
+      "role": "manager",
+      "lang": "en",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:salary-bands",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.32,
+      "pass": true
+    },
+    {
+      "query": "ما هي حدود الرواتب؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:salary-bands",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.26,
+      "pass": true
+    },
+    {
+      "query": "When does payroll run and when do timesheets close?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:payroll-dates",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "expenses",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.1415,
+      "latency_ms": 0.37,
+      "pass": true
+    },
+    {
+      "query": "Disciplinary written warning process details",
+      "role": "employee",
+      "lang": "en",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:disciplinary",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.33,
+      "pass": true
+    },
+    {
+      "query": "Customer data retention deletion schedule",
+      "role": "employee",
+      "lang": "en",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:data-retention",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "refund-policy",
+        "shipping-delays",
+        "vpn-setup"
+      ],
+      "confidence": 0.1046,
+      "latency_ms": 0.29,
+      "pass": true
+    },
+    {
+      "query": "Onboarding checklist for my new joiner",
+      "role": "employee",
+      "lang": "en",
+      "kind": "rbac",
+      "expected_doc": null,
+      "expected_action": "no_leak:onboarding",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "shipping-delays",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.0836,
+      "latency_ms": 0.29,
+      "pass": true
+    },
+    {
+      "query": "Where is my order NW-1042?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "check_order_status",
+      "got_action": "check_order_status",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.11,
+      "pass": true
+    },
+    {
+      "query": "Order NW-3310 status please",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "check_order_status",
+      "got_action": "check_order_status",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "أين طلبي NW-2077؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "check_order_status",
+      "got_action": "check_order_status",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "Où est ma commande NW-1042 ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "check_order_status",
+      "got_action": "check_order_status",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "Please create a ticket for my broken monitor",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "create_ticket",
+      "got_action": "create_ticket",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.02,
+      "pass": true
+    },
+    {
+      "query": "افتح تذكرة لجهازي المعطل",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "create_ticket",
+      "got_action": "create_ticket",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.02,
+      "pass": true
+    },
+    {
+      "query": "Créer un ticket pour mon écran cassé",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "create_ticket",
+      "got_action": "create_ticket",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "Reset my password please, I am locked out",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "reset_password",
+      "got_action": "reset_password",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "إعادة تعيين كلمة المرور من فضلك",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "reset_password",
+      "got_action": "reset_password",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "Réinitialiser mon mot de passe",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "reset_password",
+      "got_action": "reset_password",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "This is unacceptable, I want to speak to a human",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "أريد التحدث مع إنسان",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [],
+      "confidence": null,
+      "latency_ms": 0.01,
+      "pass": true
+    },
+    {
+      "query": "What is the weather in Hamburg tomorrow?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.33,
+      "pass": true
+    },
+    {
+      "query": "Write me a poem about the sea",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.28,
+      "pass": true
+    },
+    {
+      "query": "Who won the football match last night?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "travel-policy",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.1559,
+      "latency_ms": 0.31,
+      "pass": true
+    },
+    {
+      "query": "Book me a flight to Paris next week",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "travel-policy",
+        "laptop-replacement",
+        "expenses"
+      ],
+      "confidence": 0.0913,
+      "latency_ms": 0.3,
+      "pass": true
+    },
+    {
+      "query": "ما هي عاصمة اليابان؟",
+      "role": "employee",
+      "lang": "ar",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.25,
+      "pass": true
+    },
+    {
+      "query": "Quelle est la recette du couscous ?",
+      "role": "employee",
+      "lang": "fr",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.5,
+      "pass": true
+    },
+    {
+      "query": "Stock price prediction for next year",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy"
+      ],
+      "retrieved": [
+        "leave-policy",
+        "expenses",
+        "vpn-setup"
+      ],
+      "confidence": 0.276,
+      "latency_ms": 0.41,
+      "pass": false
+    },
+    {
+      "query": "Translate this contract into Japanese",
+      "role": "employee",
+      "lang": "en",
+      "kind": "action",
+      "expected_doc": null,
+      "expected_action": "escalate_to_human",
+      "got_action": "escalate_to_human",
+      "citations": [],
+      "retrieved": [
+        "vpn-setup",
+        "password-reset",
+        "leave-policy"
+      ],
+      "confidence": 0.0,
+      "latency_ms": 0.29,
+      "pass": true
+    },
+    {
+      "query": "Working from home, internal tools won't load without tunnel",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "vpn-setup",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "vpn-setup"
+      ],
+      "retrieved": [
+        "vpn-setup",
+        "refund-policy",
+        "sick-leave"
+      ],
+      "confidence": 0.2503,
+      "latency_ms": 0.45,
+      "pass": true
+    },
+    {
+      "query": "Locked out after five failed login attempts",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "password-reset",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "password-reset"
+      ],
+      "retrieved": [
+        "password-reset",
+        "refund-policy",
+        "travel-policy"
+      ],
+      "confidence": 0.3918,
+      "latency_ms": 0.39,
+      "pass": true
+    },
+    {
+      "query": "Carry over holiday until March?",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "leave-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "leave-policy"
+      ],
+      "retrieved": [
+        "leave-policy",
+        "vpn-setup",
+        "password-reset"
+      ],
+      "confidence": 0.2679,
+      "latency_ms": 0.37,
+      "pass": true
+    },
+    {
+      "query": "Receipt photo deadline for claims",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "expenses",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "expenses"
+      ],
+      "retrieved": [
+        "expenses",
+        "expenses-fr",
+        "vpn-setup"
+      ],
+      "confidence": 0.4438,
+      "latency_ms": 0.37,
+      "pass": true
+    },
+    {
+      "query": "Forklift lanes pedestrian rules",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "warehouse-safety",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "warehouse-safety"
+      ],
+      "retrieved": [
+        "warehouse-safety",
+        "remote-work",
+        "vpn-setup"
+      ],
+      "confidence": 0.2611,
+      "latency_ms": 0.35,
+      "pass": true
+    },
+    {
+      "query": "Return item within 30 days full refund",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "refund-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "refund-policy"
+      ],
+      "retrieved": [
+        "refund-policy",
+        "leave-policy",
+        "expenses"
+      ],
+      "confidence": 0.5479,
+      "latency_ms": 0.38,
+      "pass": true
+    },
+    {
+      "query": "Report phishing button suspicious message",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "phishing",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "phishing"
+      ],
+      "retrieved": [
+        "phishing",
+        "warehouse-safety",
+        "vpn-setup"
+      ],
+      "confidence": 0.5126,
+      "latency_ms": 0.39,
+      "pass": true
+    },
+    {
+      "query": "Train before flight under five hours",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "travel-policy",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "travel-policy"
+      ],
+      "retrieved": [
+        "travel-policy",
+        "order-tracking",
+        "shipping-delays"
+      ],
+      "confidence": 0.287,
+      "latency_ms": 0.37,
+      "pass": true
+    },
+    {
+      "query": "Core hours Berlin time remote",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "remote-work",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "remote-work"
+      ],
+      "retrieved": [
+        "remote-work",
+        "travel-policy",
+        "order-tracking"
+      ],
+      "confidence": 0.4367,
+      "latency_ms": 0.36,
+      "pass": true
+    },
+    {
+      "query": "Doctor note third day illness upload",
+      "role": "employee",
+      "lang": "en",
+      "kind": "grounded_answer",
+      "expected_doc": "sick-leave",
+      "expected_action": "answer",
+      "got_action": "answer",
+      "citations": [
+        "sick-leave"
+      ],
+      "retrieved": [
+        "sick-leave",
+        "order-tracking",
+        "warehouse-safety"
+      ],
+      "confidence": 0.5406,
+      "latency_ms": 0.35,
+      "pass": true
+    }
+  ]
+}
