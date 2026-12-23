@@ -13,6 +13,7 @@ and the failures included.
 | 19 Jan 2027 | Access control before search | RBAC design (`docs/architecture.md`) |
 | 21 Jan 2027 | A good copilot knows when to shut up | Escalation rules (`app/copilot.py`) |
 | 26 Jan 2027 | Things I got wrong | This file, README lessons |
+| Not posted yet | Build log #3: hybrid search, hit@1 47/47, dialect set 13/16 | Local multilingual embeddings in Qdrant, RRF hybrid (`app/vector.py`, `evals/compare_v2.py`) |
 
 Next: pretrained multilingual embeddings vs character n-grams, dialect
 handling, second build. Measure first, claim second.
