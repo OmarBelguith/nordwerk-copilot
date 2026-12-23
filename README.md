@@ -144,9 +144,25 @@ Run it yourself: `pip install "qdrant-client[fastembed]" && python3 -m evals.com
 | e5-large + keyword map | 100% | 31/31 · 9/9 · 7/7 | 11/16 | 100% | 0.8 ms |
 | **Hybrid: char n-gram + e5-large, RRF** | **100%** | 31/31 · 9/9 · 7/7 | **13/16** | **100%** | 1.0 ms |
 
-*Same 16 dialect cases as build log 2. Latency is search only, with the query
-embedding cached after first use; a cold query embedding on CPU takes tens of
-milliseconds.
+Which questions each column covers:
+
+- **hit@1**: the 47 of the 74 cases that should be answered from a document
+  (the rest are tools, escalations and access-control probes). Is the right
+  document ranked first? No threshold is involved.
+- **Dialect**: a separate set of 16 dialect and code-switching questions
+  (`evals/dialect_cases.py`), never used for any choice below. This is the
+  closest thing to a held-out number here.
+- **Pass**: all 74 cases (answers, tools, escalations, access control), with
+  each index's escalation threshold picked leave-one-out on the other 73.
+
+What was and wasn't tuned: RRF has no fitted weights. It uses the standard
+constant k=60 and the top 10 from each side, set before the first run. I ran
+these six variants once and changed nothing afterwards. Picking the best of six on the
+same 74 cases is still a selection on the test set, so trust the dialect
+column more than the 100%.
+
+Latency is search only, with the query embedding cached after first use; a
+cold query embedding on CPU takes tens of milliseconds.
 
 What I learned:
 
@@ -164,14 +180,14 @@ What I learned:
   scored with the threshold that does best on the other 73. "Stock price
   prediction" now scores 0.77 with e5-large, below the chosen 0.78, so it
   escalates.
-- **Caveat:** 100% on 74 cases means the eval set is now too easy for this
-  index, not that retrieval is solved. The next step is more and harder cases,
+- **Caveat:** 100% hit@1 on the 47 answerable cases means the set is now too
+  easy for this index, not that retrieval is solved. The next step is more and harder cases,
   especially dialect, before any new model.
 
 ## What I'd do next, in order
 
 1. ~~A pretrained multilingual embedding model, compared per language~~
-   Done in build log 3: hybrid RRF, hit@1 100%, dialect 13/16. Next is a
+   Done in build log 3: hybrid RRF, hit@1 47/47, separate dialect set 13/16. Next is a
    harder eval set (more dialect, near-duplicate policies) and a separate
    threshold-calibration set.
 2. LLM answer generation constrained to cited documents, with a groundedness
