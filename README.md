@@ -127,13 +127,53 @@ What I learned:
   knows Arabic dialects, measured on cases like these.
 
 
+## Build log #3: a real multilingual model in a vector DB, still EUR 0
+
+Build log 2 ended with "a pretrained multilingual model is the next
+comparison". Here it is. The models are free and run locally on CPU
+(fastembed, ONNX), and the vectors live in Qdrant. The role is a filter
+**inside** the vector query, so HR-only documents are still never scored.
+Run it yourself: `pip install "qdrant-client[fastembed]" && python3 -m evals.compare_v2`
+
+| Index | hit@1 | EN / AR / FR hit@1 | Dialect* | Pass, leave-one-out threshold | p50 search |
+|---|---|---|---|---|---|
+| TF-IDF (v1 baseline) | 93.6% | 30/31 · 8/9 · 6/7 | 9/16 | 93.2% | 0.3 ms |
+| Char n-gram TF-IDF (build log 2) | 97.9% | 31/31 · 8/9 · 7/7 | 10/16 | 94.6% | 0.3 ms |
+| MiniLM multilingual, dense | 87.2% | 28/31 · 8/9 · 5/7 | 8/16 | 87.8% | 0.4 ms |
+| e5-large multilingual, dense | 95.7% | 31/31 · 8/9 · 6/7 | 10/16 | 97.3% | 0.6 ms |
+| e5-large + keyword map | 100% | 31/31 · 9/9 · 7/7 | 11/16 | 100% | 0.8 ms |
+| **Hybrid: char n-gram + e5-large, RRF** | **100%** | 31/31 · 9/9 · 7/7 | **13/16** | **100%** | 1.0 ms |
+
+*Same 16 dialect cases as build log 2. Latency is search only, with the query
+embedding cached after first use; a cold query embedding on CPU takes tens of
+milliseconds.
+
+What I learned:
+
+- **The model matters more than "embeddings vs keywords".** The small
+  MiniLM model lost to plain TF-IDF. e5-large beat it. "We added embeddings"
+  says nothing until you name the model and show the per-language numbers.
+- **Hybrid won, the way the theory says it should.** Character n-grams catch
+  exact terms and word forms, and the dense model catches meaning across
+  languages. Fused by rank, they fixed all four known failures from build
+  log 1. Dialect went from 9/16 to 13/16. The remaining misses are Tunisian
+  and Egyptian phrasings ("مرتبي هيتصرف", "نخدم من الدار").
+- **Thresholds don't transfer, so pick them fairly.** At the v1 threshold
+  (0.18), every dense index answers everything, because cosine scores sit
+  around 0.75–0.9. I picked each index's threshold leave-one-out: each case is
+  scored with the threshold that does best on the other 73. "Stock price
+  prediction" now scores 0.77 with e5-large, below the chosen 0.78, so it
+  escalates.
+- **Caveat:** 100% on 74 cases means the eval set is now too easy for this
+  index, not that retrieval is solved. The next step is more and harder cases,
+  especially dialect, before any new model.
+
 ## What I'd do next, in order
 
-1. A pretrained multilingual embedding model (free, local) + pgvector,
-   same eval set, compare hit@1 per language against char n-grams, not
-   just TF-IDF. If Arabic and dialect don't move, the model is wrong.
-   Plus a separate threshold-calibration set: 0.18 was tuned for TF-IDF
-   and does not transfer between methods.
+1. ~~A pretrained multilingual embedding model, compared per language~~
+   Done in build log 3: hybrid RRF, hit@1 100%, dialect 13/16. Next is a
+   harder eval set (more dialect, near-duplicate policies) and a separate
+   threshold-calibration set.
 2. LLM answer generation constrained to cited documents, with a groundedness
    check on every answer before it ships.
 3. Grow the eval set past 100 cases from real failure logs, especially
@@ -147,7 +187,9 @@ What I learned:
 python3 -m app.server        # http://localhost:8000
 python3 -m evals.run_evals   # metrics + every failure
 python3 -m evals.compare_retrieval  # build log #2 comparison
+pip install "qdrant-client[fastembed]" && python3 -m evals.compare_v2   # build log #3
 python3 -m unittest discover -s tests
 ```
 
-Zero dependencies. Python 3.10+ standard library only.
+v1 has zero dependencies (Python 3.10+ standard library). v2 (`app/vector.py`) adds
+`qdrant-client[fastembed]` and a one-time model download; there is still no API key or per-query cost.
